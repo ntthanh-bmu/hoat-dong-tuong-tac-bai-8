@@ -181,6 +181,19 @@
         background:var(--surface-2);border:1px solid var(--line);
       }
       .trap-note.show{display:block}
+      .hint-box{
+        margin-top:12px;border-radius:10px;padding:11px 14px;font-size:14.5px;display:none;
+        background:var(--amber-soft);border:1px solid var(--amber);
+      }
+      .hint-box.show{display:block}
+      .hint-box .hb-label{font-weight:800;display:block;margin-bottom:4px}
+      .hint-box ul{margin:4px 0 0;padding-left:20px}
+      .hint-box li{margin:2px 0}
+      .retry-reminder{
+        margin-top:12px;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:700;display:none;
+        background:var(--green-soft);border:1.5px solid var(--green);
+      }
+      .retry-reminder.show{display:block}
 
       /* ---------- HĐ2 ordering ---------- */
       .order-list{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -324,7 +337,7 @@
           <p class="act-meta">Mục tiêu: LO2, LO3, LO4, LO5 · Khoảng 12 phút · Trên máy tính: kéo – thả thẻ vào ngăn. Trên điện thoại: chạm vào thẻ để chọn, rồi chạm vào ngăn.</p>
           <div class="de-bai">
             <span class="db-label">Đề bài</span>
-            <p>Kéo mỗi thẻ chất độc vào đúng ngăn cơ chế gây độc của nó (Vòng A), rồi nối mỗi chất độc với đúng liều gây chết của nó (Vòng B). Làm sai được thử lại và xem gợi ý.</p>
+            <p>Hãy kéo thả mỗi thẻ chất độc vào đúng ngăn cơ chế gây độc của nó (Vòng A), rồi nối mỗi chất độc với đúng liều gây chết của nó (Vòng B). Làm sai được thử lại và xem gợi ý.</p>
           </div>
         </div>
         <div class="act-body">
@@ -341,7 +354,9 @@
             <div class="bin" data-round="a" data-bin="g"><span class="bin-tag">Ngăn g</span><p>Làm tăng sự kích thích các dây nơron đệm của tủy, gây co giật kiểu uốn ván</p><div class="slot">Thả thẻ vào đây</div></div>
           </div>
           <div class="feedback" id="fb-a" aria-live="polite"></div>
-          <div class="trap-note" id="trap-a">Lưu ý: ngăn f và ngăn g không thuộc về thẻ nào trong vòng này — ngăn f là cơ chế của warfarin, ngăn g là cơ chế của strychnin; cả hai đều là thuốc diệt chuột, không phải cơ chế của 8 chất độc trên (mục 8.8).</div>
+          <div class="hint-box" id="hint-a" aria-live="polite"></div>
+          <div class="retry-reminder" id="remind-a"></div>
+          <div class="trap-note" id="trap-a">Lưu ý: ngăn f và ngăn g không thuộc về thẻ nào trong vòng này — ngăn f là cơ chế của warfarin, ngăn g là cơ chế của strychnin; cả hai đều là thuốc diệt chuột, không phải cơ chế của 8 chất độc trên.</div>
           <p class="score-line">Điểm Vòng A: <span id="score-a">0</span>/8</p>
 
           <h3 class="round-title">Vòng B — Nối chất độc với liều gây chết</h3>
@@ -356,7 +371,9 @@
             <div class="bin" data-round="b" data-bin="f"><span class="bin-tag">Ngăn f</span><p>50 g</p><div class="slot">Thả thẻ vào đây</div></div>
           </div>
           <div class="feedback" id="fb-b" aria-live="polite"></div>
-          <div class="trap-note" id="trap-b">Lưu ý: ngăn e và ngăn f không thuộc về thẻ nào trong vòng này — ngăn e là liều gây chết của carbamat; ngăn f là liều tối thiểu gây tử vong của calci cyanamid (mục 8.4, 8.9).</div>
+          <div class="hint-box" id="hint-b" aria-live="polite"></div>
+          <div class="retry-reminder" id="remind-b"></div>
+          <div class="trap-note" id="trap-b">Lưu ý: ngăn e và ngăn f không thuộc về thẻ nào trong vòng này — ngăn e là liều gây chết của carbamat; ngăn f là liều tối thiểu gây tử vong của calci cyanamid.</div>
           <p class="score-line">Điểm Vòng B: <span id="score-b">0</span>/4</p>
 
           <div class="done-note" id="hd1-done">Hoàn thành HĐ1 — 12/12</div>
@@ -370,13 +387,16 @@
           <p class="act-meta">Mục tiêu: LO1, LO7, LO8 · Khoảng 8 phút · Dùng nút ↑ ↓, kéo – thả, hoặc chạm chọn thẻ rồi chạm thẻ khác để đổi chỗ.</p>
           <div class="de-bai">
             <span class="db-label">Đề bài</span>
-            <p>Sắp xếp 5 thẻ theo đúng trình tự hành trình của một vụ phun thuốc, từ lúc chọn thuốc đến khi nông sản lên bàn ăn.</p>
+            <p>Hãy sắp xếp 5 thẻ theo đúng trình tự hành trình của một vụ phun thuốc, từ lúc chọn thuốc đến khi nông sản lên bàn ăn.</p>
           </div>
         </div>
         <div class="act-body">
           <ol class="order-list" id="order-list"></ol>
           <button type="button" class="btn btn-amber" id="hd2-check">Kiểm tra</button>
+          <button type="button" class="btn btn-ghost" id="hd2-retry" disabled>Làm lại</button>
           <div class="feedback" id="fb-hd2" aria-live="polite"></div>
+          <div class="hint-box" id="hint-hd2" aria-live="polite"></div>
+          <div class="retry-reminder" id="remind-hd2"></div>
           <div class="diagram-wrap" id="diagram-wrap">
             <svg id="diagram-svg" viewBox="0 0 920 190" role="img" aria-label="Sơ đồ hành trình của một vụ phun thuốc gồm 5 bước">
               <defs>
@@ -390,7 +410,7 @@
                   <circle cx="32" cy="58" r="14" fill="#2f7a33"/><text x="32" y="64" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">1</text>
                   <text x="85" y="88" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#21301c">Chọn thuốc</text>
                   <text x="85" y="110" text-anchor="middle" font-size="12" fill="#52614c">theo công dụng,</text>
-                  <text x="85" y="127" text-anchor="middle" font-size="12" fill="#52614c">đường xâm nhập (8.1)</text>
+                  <text x="85" y="127" text-anchor="middle" font-size="12" fill="#52614c">đường xâm nhập</text>
                 </g>
                 <line x1="168" y1="90" x2="188" y2="90" stroke="#a8740a" stroke-width="3" marker-end="url(#arr)"/>
                 <g>
@@ -398,7 +418,7 @@
                   <circle cx="220" cy="58" r="14" fill="#a8740a"/><text x="220" y="64" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">2</text>
                   <text x="273" y="88" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#21301c">Phun thuốc</text>
                   <text x="273" y="110" text-anchor="middle" font-size="12" fill="#52614c">xâm nhập qua da,</text>
-                  <text x="273" y="127" text-anchor="middle" font-size="12" fill="#52614c">hô hấp, tiêu hóa (8.3)</text>
+                  <text x="273" y="127" text-anchor="middle" font-size="12" fill="#52614c">hô hấp, tiêu hóa</text>
                 </g>
                 <line x1="356" y1="90" x2="376" y2="90" stroke="#a8740a" stroke-width="3" marker-end="url(#arr)"/>
                 <g>
@@ -406,7 +426,7 @@
                   <circle cx="408" cy="58" r="14" fill="#b3271e"/><text x="408" y="64" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">3</text>
                   <text x="461" y="88" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#21301c">Ngộ độc cấp</text>
                   <text x="461" y="110" text-anchor="middle" font-size="12" fill="#52614c">muscarin / nicotin,</text>
-                  <text x="461" y="127" text-anchor="middle" font-size="12" fill="#52614c">mùi tỏi (8.3)</text>
+                  <text x="461" y="127" text-anchor="middle" font-size="12" fill="#52614c">mùi tỏi</text>
                 </g>
                 <line x1="544" y1="90" x2="564" y2="90" stroke="#a8740a" stroke-width="3" marker-end="url(#arr)"/>
                 <g>
@@ -414,7 +434,7 @@
                   <circle cx="596" cy="58" r="14" fill="#2f7a33"/><text x="596" y="64" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">4</text>
                   <text x="649" y="88" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#21301c">Cấp cứu</text>
                   <text x="649" y="110" text-anchor="middle" font-size="12" fill="#52614c">atropin, pralidoxim</text>
-                  <text x="649" y="127" text-anchor="middle" font-size="12" fill="#52614c">trong 36 giờ (8.3)</text>
+                  <text x="649" y="127" text-anchor="middle" font-size="12" fill="#52614c">trong 36 giờ</text>
                 </g>
                 <line x1="732" y1="90" x2="752" y2="90" stroke="#a8740a" stroke-width="3" marker-end="url(#arr)"/>
                 <g>
@@ -422,7 +442,7 @@
                   <circle cx="784" cy="58" r="14" fill="#a8740a"/><text x="784" y="64" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">5</text>
                   <text x="837" y="88" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#21301c">Thu hoạch</text>
                   <text x="837" y="110" text-anchor="middle" font-size="12" fill="#52614c">hết thời gian cách ly,</text>
-                  <text x="837" y="127" text-anchor="middle" font-size="12" fill="#52614c">dư lượng ≤ MRL (8.12)</text>
+                  <text x="837" y="127" text-anchor="middle" font-size="12" fill="#52614c">dư lượng ≤ MRL</text>
                 </g>
               </g>
             </svg>
@@ -440,7 +460,7 @@
           <p class="act-meta">Mục tiêu: LO7, LO2, LO3, LO4 · Khoảng 12 phút</p>
           <div class="de-bai">
             <span class="db-label">Đề bài</span>
-            <p>Bạn là dược sĩ trực cấp cứu. Ba bệnh nhân ngộ độc thuốc bảo vệ thực vật đến cùng lúc — hãy đưa ra quyết định xử trí cho từng ca.</p>
+            <p>Hãy chọn quyết định xử trí cho từng ca: ba bệnh nhân ngộ độc thuốc bảo vệ thực vật đến cùng lúc, bạn là dược sĩ trực cấp cứu.</p>
           </div>
         </div>
         <div class="act-body">
@@ -459,11 +479,13 @@
               <button type="button" class="opt" data-opt="D"><span class="opt-letter">D.</span>Dùng vitamin K cho tới khi thời gian tạo thành prothrombin trở lại bình thường.</button>
             </div>
             <div class="feedback" aria-live="polite"></div>
-            <div class="explain"><span class="ex-label">Giải thích: </span>Các biểu hiện — ói mửa, tiêu chảy, nhức đầu, co giật, giãy giụa rồi tê liệt hệ thần kinh trung ương — là ngộ độc cấp clor hữu cơ; trị liệu gồm gây nôn hay rửa dạ dày hoặc cho uống thuốc xổ muối, cấm dùng thuốc tẩy dầu, không dùng sữa, dầu ăn hay rượu, chống co giật bằng các loại barbituric, diazepam (mục 8.2). Phương án B và C là điều trị ngộ độc phosphor hữu cơ; D là xử trí ngộ độc warfarin.</div>
+            <div class="hint-box" aria-live="polite"></div>
+            <div class="retry-reminder"></div>
+            <div class="explain"><span class="ex-label">Giải thích: </span>Các biểu hiện — ói mửa, tiêu chảy, nhức đầu, co giật, giãy giụa rồi tê liệt hệ thần kinh trung ương — là ngộ độc cấp clor hữu cơ; trị liệu gồm gây nôn hay rửa dạ dày hoặc cho uống thuốc xổ muối, cấm dùng thuốc tẩy dầu, không dùng sữa, dầu ăn hay rượu, chống co giật bằng các loại barbituric, diazepam. Phương án B và C là điều trị ngộ độc phosphor hữu cơ; D là xử trí ngộ độc warfarin.</div>
             <label class="why-label" for="why-1">Viết giải thích ngắn của bạn (1–2 câu, căn cứ theo bài giảng):</label>
             <textarea id="why-1" placeholder="Ví dụ: Bệnh nhân có biểu hiện… nên xử trí… (mục …)"></textarea>
             <button type="button" class="mini-btn toggle-suggest">Đối chiếu đáp án gợi ý</button>
-            <div class="suggest"><span class="sg-label">Đáp án gợi ý: </span>Ói mửa, tiêu chảy, nhức đầu, co giật, giãy giụa là biểu hiện ngộ độc cấp clor hữu cơ. Xử trí: chống co giật bằng barbituric hoặc diazepam; cấm dùng thuốc tẩy dầu, không dùng sữa, dầu ăn hay rượu qua đường tiêu hóa (mục 8.2).</div>
+            <div class="suggest"><span class="sg-label">Đáp án gợi ý: </span>Ói mửa, tiêu chảy, nhức đầu, co giật, giãy giụa là biểu hiện ngộ độc cấp clor hữu cơ. Xử trí: chống co giật bằng barbituric hoặc diazepam; cấm dùng thuốc tẩy dầu, không dùng sữa, dầu ăn hay rượu qua đường tiêu hóa.</div>
           </div>
 
           <div class="decision" data-decision="2">
@@ -476,11 +498,13 @@
               <button type="button" class="opt" data-opt="D"><span class="opt-letter">D.</span>Dùng vitamin K cho tới khi thời gian tạo thành prothrombin trở lại bình thường.</button>
             </div>
             <div class="feedback" aria-live="polite"></div>
-            <div class="explain"><span class="ex-label">Giải thích: </span>Các biểu hiện — tăng tiết dịch, co thắt phế quản, nhịp tim chậm, đồng tử co nhỏ như đầu kim, hơi thở có mùi tỏi — là ngộ độc phosphor hữu cơ; dùng atropin liều cao 20–60 mg (tiêm tĩnh mạch 2, 5, 10 mg cứ 10 phút một lần đến khi da nóng, đồng tử giãn 5 mm, sau đó tiêm dưới da và duy trì); pralidoxim 1–2 g tiêm tĩnh mạch chậm (tối đa 500 mg/phút, không quá 12 g/24 giờ), dùng ngay trong vòng 36 giờ khi sự phosphoryl hóa còn thuận nghịch (mục 8.3).</div>
+            <div class="hint-box" aria-live="polite"></div>
+            <div class="retry-reminder"></div>
+            <div class="explain"><span class="ex-label">Giải thích: </span>Các biểu hiện — tăng tiết dịch, co thắt phế quản, nhịp tim chậm, đồng tử co nhỏ như đầu kim, hơi thở có mùi tỏi — là ngộ độc phosphor hữu cơ; dùng atropin liều cao 20–60 mg (tiêm tĩnh mạch 2, 5, 10 mg cứ 10 phút một lần đến khi da nóng, đồng tử giãn 5 mm, sau đó tiêm dưới da và duy trì); pralidoxim 1–2 g tiêm tĩnh mạch chậm (tối đa 500 mg/phút, không quá 12 g/24 giờ), dùng ngay trong vòng 36 giờ khi sự phosphoryl hóa còn thuận nghịch.</div>
             <label class="why-label" for="why-2">Viết giải thích ngắn của bạn (1–2 câu, căn cứ theo bài giảng):</label>
             <textarea id="why-2" placeholder="Ví dụ: Bệnh nhân có biểu hiện… nên xử trí… (mục …)"></textarea>
             <button type="button" class="mini-btn toggle-suggest">Đối chiếu đáp án gợi ý</button>
-            <div class="suggest"><span class="sg-label">Đáp án gợi ý: </span>Tăng tiết dịch, co thắt phế quản, nhịp tim chậm, đồng tử co nhỏ như đầu kim, hơi thở mùi tỏi là ngộ độc phosphor hữu cơ. Dùng atropin 20–60 mg và pralidoxim 1–2 g tiêm tĩnh mạch chậm, ngay trong vòng 36 giờ khi sự phosphoryl hóa còn thuận nghịch (mục 8.3).</div>
+            <div class="suggest"><span class="sg-label">Đáp án gợi ý: </span>Tăng tiết dịch, co thắt phế quản, nhịp tim chậm, đồng tử co nhỏ như đầu kim, hơi thở mùi tỏi là ngộ độc phosphor hữu cơ. Dùng atropin 20–60 mg và pralidoxim 1–2 g tiêm tĩnh mạch chậm, ngay trong vòng 36 giờ khi sự phosphoryl hóa còn thuận nghịch.</div>
           </div>
 
           <div class="decision" data-decision="3">
@@ -493,11 +517,13 @@
               <button type="button" class="opt" data-opt="D"><span class="opt-letter">D.</span>Chống co giật bằng barbituric hoặc diazepam; cấm dùng thuốc tẩy dầu, không dùng sữa, dầu ăn hay rượu.</button>
             </div>
             <div class="feedback" aria-live="polite"></div>
-            <div class="explain"><span class="ex-label">Giải thích: </span>Ngộ độc chậm 3–4 ngày với tiểu ra máu, chảy máu đường tiêu hóa, chảy máu dưới da là ngộ độc warfarin (chất chống đông máu, ức chế tạo thành prothrombin); dùng vitamin K cho tới khi thời gian tạo thành prothrombin trở lại bình thường, truyền máu toàn phần và máu tươi mới lấy, chống sốc nếu có biểu hiện, giữ nạn nhân yên tĩnh (mục 8.8).</div>
+            <div class="hint-box" aria-live="polite"></div>
+            <div class="retry-reminder"></div>
+            <div class="explain"><span class="ex-label">Giải thích: </span>Ngộ độc chậm 3–4 ngày với tiểu ra máu, chảy máu đường tiêu hóa, chảy máu dưới da là ngộ độc warfarin (chất chống đông máu, ức chế tạo thành prothrombin); dùng vitamin K cho tới khi thời gian tạo thành prothrombin trở lại bình thường, truyền máu toàn phần và máu tươi mới lấy, chống sốc nếu có biểu hiện, giữ nạn nhân yên tĩnh.</div>
             <label class="why-label" for="why-3">Viết giải thích ngắn của bạn (1–2 câu, căn cứ theo bài giảng):</label>
             <textarea id="why-3" placeholder="Ví dụ: Bệnh nhân có biểu hiện… nên xử trí… (mục …)"></textarea>
             <button type="button" class="mini-btn toggle-suggest">Đối chiếu đáp án gợi ý</button>
-            <div class="suggest"><span class="sg-label">Đáp án gợi ý: </span>Xuất huyết xuất hiện chậm 3–4 ngày sau khi uống thuốc diệt chuột là ngộ độc warfarin — chất chống đông máu ức chế tạo thành prothrombin. Dùng vitamin K cho tới khi thời gian tạo thành prothrombin trở lại bình thường, truyền máu khi cần và giữ nạn nhân yên tĩnh (mục 8.8).</div>
+            <div class="suggest"><span class="sg-label">Đáp án gợi ý: </span>Xuất huyết xuất hiện chậm 3–4 ngày sau khi uống thuốc diệt chuột là ngộ độc warfarin — chất chống đông máu ức chế tạo thành prothrombin. Dùng vitamin K cho tới khi thời gian tạo thành prothrombin trở lại bình thường, truyền máu khi cần và giữ nạn nhân yên tĩnh.</div>
           </div>
 
           <p class="score-line">Quyết định đúng: <span id="score-hd3">0</span>/3</p>
@@ -525,7 +551,7 @@
             pool: document.getElementById('pool-a'),
             fb: document.getElementById('fb-a'),
             scoreEl: document.getElementById('score-a'),
-            score: 0, total: 8,
+            score: 0, total: 8, wrongs: {},
             hint: 'Sai rồi — cặp dễ nhầm nhất là parathion/malathion (phosphor hữu cơ) với carbofuran/methomyl (carbamat): cùng ức chế cholinesterase, khác nhau ở tính thuận nghịch của liên kết và hiệu quả của oxim. Thử lại nhé.',
             chips: [
               { id:'ddt', label:'DDT', bin:'a', explain:'Đúng rồi! DDT — Clor hữu cơ: liên kết với sợi trục thần kinh, cản trở vận chuyển các ion Na+, K+ qua màng, ức chế enzym ATPase.' },
@@ -542,7 +568,7 @@
             pool: document.getElementById('pool-b'),
             fb: document.getElementById('fb-b'),
             scoreEl: document.getElementById('score-b'),
-            score: 0, total: 4,
+            score: 0, total: 4, wrongs: {},
             hint: 'Chưa đúng liều gây chết của chất này. Nhớ phân biệt đơn vị: mg, mg/kg và g — thử lại nhé.',
             chips: [
               { id:'nicotin', label:'Nicotin', bin:'a', explain:'Đúng rồi! Liều tử vong của nicotin: 40–60 mg (1 giọt) cho người lớn nặng 50 kg.' },
@@ -555,6 +581,62 @@
         var selectedChip = null;
         var dragChip = null;
 
+        var REMINDER_TT = 'Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành hoạt động này, vì vậy hãy tập trung làm bài.';
+        var HD1_HINTS = {
+          ddt: 'Ôn lại cơ chế gây độc của nhóm clor hữu cơ đối với sợi trục thần kinh và vận chuyển ion qua màng.',
+          lindan: 'Ôn lại cơ chế gây độc của nhóm clor hữu cơ đối với sợi trục thần kinh và vận chuyển ion qua màng.',
+          parathion: 'Ôn lại cơ chế gây độc của nhóm phosphor hữu cơ đối với enzym cholinesterase.',
+          malathion: 'Ôn lại cơ chế gây độc của nhóm phosphor hữu cơ đối với enzym cholinesterase.',
+          carbofuran: 'Ôn lại cơ chế gây độc của nhóm carbamat và điểm khác của nhóm này với nhóm phosphor hữu cơ.',
+          methomyl: 'Ôn lại cơ chế gây độc của nhóm carbamat và điểm khác của nhóm này với nhóm phosphor hữu cơ.',
+          rotenon: 'Ôn lại cơ chế gây độc của rotenon đối với sự oxy hóa NADH.',
+          cyanid: 'Ôn lại cơ chế gây độc của calci cyanamid đối với enzym cytocrom oxidase.',
+          nicotin: 'Ôn lại liều gây chết của nicotin ở người lớn.',
+          strychnin: 'Ôn lại liều gây chết của strychnin và đơn vị tính của liều này.',
+          '24d': 'Ôn lại liều gây chết của 2,4D và 2,4,5T ở người lớn.',
+          doc: 'Ôn lại liều tối thiểu gây tử vong của D.O.C theo cân nặng người.'
+        };
+        function addHintToBox(boxId, key, text){
+          var box = document.getElementById(boxId);
+          if (box.querySelector('li[data-key="' + key + '"]')) return;
+          var ul = box.querySelector('ul');
+          if (!ul){
+            box.innerHTML = '';
+            var lab = document.createElement('span');
+            lab.className = 'hb-label';
+            lab.textContent = 'Gợi ý ôn tập';
+            box.appendChild(lab);
+            ul = document.createElement('ul');
+            box.appendChild(ul);
+          }
+          var li = document.createElement('li');
+          li.setAttribute('data-key', key);
+          li.textContent = text;
+          ul.appendChild(li);
+          box.classList.add('show');
+        }
+        function removeHintFromBox(boxId, key){
+          var box = document.getElementById(boxId);
+          var li = box.querySelector('li[data-key="' + key + '"]');
+          if (li) li.remove();
+          if (!box.querySelector('li')) box.classList.remove('show');
+        }
+        function clearHintBox(boxId){
+          var box = document.getElementById(boxId);
+          box.innerHTML = '';
+          box.classList.remove('show');
+        }
+        function showReminderBox(boxId){
+          var el = document.getElementById(boxId);
+          el.textContent = REMINDER_TT;
+          el.classList.add('show');
+        }
+        function hideReminderBox(boxId){
+          document.getElementById(boxId).classList.remove('show');
+        }
+        function hintBoxEmpty(boxId){
+          return !document.getElementById(boxId).querySelector('li');
+        }
         function setFeedback(round, ok, text){
           var fb = rounds[round].fb;
           fb.textContent = text;
@@ -571,29 +653,67 @@
           if (rounds.a.score === 8) document.getElementById('trap-a').classList.add('show');
           if (rounds.b.score === 4) document.getElementById('trap-b').classList.add('show');
         }
+        function allExplains(round){
+          return rounds[round].chips.map(function(c){ return c.explain; }).join(' ');
+        }
+        function placeCorrect(round, chip, binEl){
+          var R = rounds[round];
+          var slot = binEl.querySelector('.slot');
+          slot.classList.add('filled');
+          /* clear only the placeholder text ("Thả thẻ vào đây") on first fill — keep chips already placed in this bin */
+          Array.from(slot.childNodes).forEach(function(n){ if (n.nodeType === 3) n.remove(); });
+          slot.appendChild(chip);
+          chip.classList.add('locked');
+          chip.setAttribute('draggable', 'false');
+          chip.disabled = true;
+          binEl.classList.add('filled');
+          clearSelection();
+          R.score++;
+          R.scoreEl.textContent = R.score;
+          /* STRICT: on a partially-correct attempt 1, show NO explanation for the
+             just-placed chip — its explain would help place the remaining chips.
+             Explanations appear only when the round is complete (full correctness)
+             or when this chip is placed on its 2nd attempt (it had a wrong before). */
+          var hadWrong = (R.wrongs[chip.getAttribute('data-id')] || 0) > 0;
+          if (R.score === R.total){
+            setFeedback(round, true, 'Hoàn thành — tất cả các thẻ đã vào đúng ngăn. ' + allExplains(round));
+          } else if (hadWrong){
+            setFeedback(round, true, chip.getAttribute('data-explain'));
+          } else {
+            setFeedback(round, true, 'Đúng rồi — thẻ đã vào đúng ngăn. Tiếp tục với các thẻ còn lại.');
+          }
+          checkHd1Done();
+        }
         function attemptPlace(chip, binEl){
           var round = chip.getAttribute('data-round');
           var R = rounds[round];
           if (chip.classList.contains('locked')) return;
+          var chipId = chip.getAttribute('data-id');
           if (chip.getAttribute('data-bin') === binEl.getAttribute('data-bin')){
-            var slot = binEl.querySelector('.slot');
-            slot.classList.add('filled');
-            slot.textContent = '';
-            slot.appendChild(chip);
-            chip.classList.add('locked');
-            chip.setAttribute('draggable', 'false');
-            chip.disabled = true;
-            binEl.classList.add('filled');
-            clearSelection();
-            R.score++;
-            R.scoreEl.textContent = R.score;
-            setFeedback(round, true, chip.getAttribute('data-explain'));
-            checkHd1Done();
+            removeHintFromBox('hint-' + round, chipId);
+            if (hintBoxEmpty('hint-' + round)) hideReminderBox('remind-' + round);
+            placeCorrect(round, chip, binEl);
           } else {
             binEl.classList.remove('shake');
             void binEl.offsetWidth;
             binEl.classList.add('shake');
-            setFeedback(round, false, R.hint);
+            var n = (R.wrongs[chipId] || 0) + 1;
+            R.wrongs[chipId] = n;
+            if (n === 1){
+              setFeedback(round, false, 'Chưa đúng — thẻ này chưa thuộc ngăn đó. Hãy đọc gợi ý ôn tập bên dưới rồi thử đặt lại.');
+              addHintToBox('hint-' + round, chipId, HD1_HINTS[chipId]);
+              showReminderBox('remind-' + round);
+            } else {
+              removeHintFromBox('hint-' + round, chipId);
+              if (hintBoxEmpty('hint-' + round)) hideReminderBox('remind-' + round);
+              var correctBin = document.querySelector('.bin[data-round="' + round + '"][data-bin="' + chip.getAttribute('data-bin') + '"]');
+              placeCorrect(round, chip, correctBin);
+              if (R.score === R.total){
+                setFeedback(round, true, 'Đã hết 2 lần thử với thẻ này — đáp án đúng đã được đặt vào ngăn của nó. Hoàn thành — tất cả các thẻ đã vào đúng ngăn. ' + allExplains(round));
+              } else {
+                setFeedback(round, true, 'Đã hết 2 lần thử với thẻ này — đáp án đúng đã được đặt vào ngăn của nó. ' + chip.getAttribute('data-explain'));
+              }
+            }
           }
         }
         Object.keys(rounds).forEach(function(key){
@@ -606,6 +726,7 @@
             btn.setAttribute('draggable', 'true');
             btn.setAttribute('data-round', key);
             btn.setAttribute('data-bin', c.bin);
+            btn.setAttribute('data-id', c.id);
             btn.setAttribute('data-explain', c.explain);
             btn.addEventListener('click', function(){
               if (btn.classList.contains('locked')) return;
@@ -720,18 +841,73 @@
         }
         renderOrder();
 
+        var hd2Attempts = 0;
+        var hd2RetryUsed = false;
+        var hd2Done = false;
+        var HD2_HINTS = {
+          b: 'Ôn lại bước chọn thuốc bảo vệ thực vật theo công dụng, đường xâm nhập và bản chất hóa học.',
+          a: 'Ôn lại các đường xâm nhập của thuốc bảo vệ thực vật khi phun thuốc.',
+          c: 'Ôn lại biểu hiện ngộ độc cấp và cách nhận diện hội chứng muscarin hoặc nicotin.',
+          d: 'Ôn lại cách cấp cứu ngộ độc phosphor hữu cơ bằng atropin và pralidoxim.',
+          e: 'Ôn lại dư lượng thuốc bảo vệ thực vật, MRL và thời gian cách ly trước khi thu hoạch.'
+        };
         var fb2 = document.getElementById('fb-hd2');
         document.getElementById('hd2-check').addEventListener('click', function(){
-          var wrong = 0;
-          orderState.forEach(function(id, idx){ if (id !== correctOrder[idx]) wrong++; });
-          if (wrong === 0){
-            fb2.textContent = 'Đúng rồi — đây là hành trình của một vụ phun thuốc. Mỗi chặng ứng với một mục của bài giảng: chọn thuốc (8.1) → phun và xâm nhập (8.3) → ngộ độc cấp (8.3) → cấp cứu (8.3) → dư lượng và thu hoạch (8.12).';
+          if (hd2Done) return;
+          var wrongIds = [];
+          orderState.forEach(function(id, idx){ if (id !== correctOrder[idx]) wrongIds.push(id); });
+          if (wrongIds.length === 0){
+            fb2.textContent = 'Đúng rồi — đây là hành trình của một vụ phun thuốc. Mỗi chặng ứng với một mục của bài giảng: chọn thuốc → phun và xâm nhập → ngộ độc cấp → cấp cứu → dư lượng và thu hoạch.';
             fb2.className = 'feedback show ok';
             document.getElementById('diagram-wrap').classList.add('show');
+            hd2Done = true;
+            document.getElementById('hd2-retry').disabled = true;
           } else {
-            fb2.textContent = 'Chưa đúng — còn ' + wrong + ' thẻ chưa đúng vị trí. Hãy nghĩ theo hành trình: chọn thuốc trước, phun thuốc rồi mới có ngộ độc, cấp cứu, và cuối cùng là dư lượng trên nông sản. Sắp xếp lại rồi bấm Kiểm tra lần nữa nhé.';
-            fb2.className = 'feedback show bad';
+            hd2Attempts++;
+            if (hd2Attempts === 1){
+              fb2.textContent = 'Chưa đúng — còn ' + wrongIds.length + ' thẻ chưa đúng vị trí. Hãy đọc gợi ý ôn tập bên dưới rồi sắp xếp lại.';
+              fb2.className = 'feedback show bad';
+              var box = document.getElementById('hint-hd2');
+              box.innerHTML = '';
+              var lab = document.createElement('span');
+              lab.className = 'hb-label';
+              lab.textContent = 'Gợi ý ôn tập';
+              box.appendChild(lab);
+              var ul = document.createElement('ul');
+              wrongIds.forEach(function(id){
+                var li = document.createElement('li');
+                li.textContent = HD2_HINTS[id];
+                ul.appendChild(li);
+              });
+              box.appendChild(ul);
+              box.classList.add('show');
+              showReminderBox('remind-hd2');
+              document.getElementById('hd2-retry').disabled = false;
+            } else {
+              fb2.textContent = 'Đã hết 2 lần kiểm tra — trình tự đúng là: 1. Chọn thuốc bảo vệ thực vật theo công dụng, đường xâm nhập và bản chất hóa học; 2. Người nông dân phun thuốc — độc chất xâm nhập qua da, đường hô hấp và đường tiêu hóa; 3. Ngộ độc cấp xuất hiện — nhận diện hội chứng muscarin hoặc nicotin và mùi tỏi đặc trưng; 4. Cấp cứu kịp thời — rửa dạ dày, dùng atropin và pralidoxim trong vòng 36 giờ; 5. Nông sản còn dư lượng — chờ hết thời gian cách ly, kiểm tra dư lượng không vượt MRL rồi mới thu hoạch.';
+              fb2.className = 'feedback show bad';
+              clearHintBox('hint-hd2');
+              hideReminderBox('remind-hd2');
+              orderState = correctOrder.slice();
+              hd2Selected = null;
+              renderOrder();
+              document.getElementById('diagram-wrap').classList.add('show');
+              hd2Done = true;
+              document.getElementById('hd2-retry').disabled = true;
+            }
           }
+        });
+        document.getElementById('hd2-retry').addEventListener('click', function(){
+          if (hd2Done || hd2Attempts !== 1 || hd2RetryUsed) return;
+          hd2RetryUsed = true;
+          orderState = initialOrder.slice();
+          hd2Selected = null;
+          renderOrder();
+          fb2.textContent = '';
+          fb2.className = 'feedback';
+          clearHintBox('hint-hd2');
+          hideReminderBox('remind-hd2');
+          this.disabled = true;
         });
         document.getElementById('dl-svg').addEventListener('click', function(){
           var svg = document.getElementById('diagram-svg');
@@ -753,11 +929,40 @@
         });
 
         /* ================= HĐ3 ================= */
+        var HD3_HINTS = {
+          '1': 'Ôn lại biểu hiện ngộ độc cấp của nhóm clor hữu cơ, thuốc chống co giật và các chất cấm dùng qua đường tiêu hóa.',
+          '2': 'Ôn lại thuốc, liều và thời gian dùng thuốc trong xử trí ngộ độc phosphor hữu cơ.',
+          '3': 'Ôn lại biểu hiện ngộ độc chậm của warfarin và cách dùng vitamin K.'
+        };
         var hd3Score = 0;
         document.querySelectorAll('.decision').forEach(function(dec){
           var fb = dec.querySelector('.feedback');
           var explain = dec.querySelector('.explain');
+          var hintBox = dec.querySelector('.hint-box');
+          var remindBox = dec.querySelector('.retry-reminder');
+          var decNum = dec.getAttribute('data-decision');
           var solved = false;
+          var attempts = 0;
+          function showDecHint(){
+            hintBox.innerHTML = '';
+            var lab = document.createElement('span');
+            lab.className = 'hb-label';
+            lab.textContent = 'Gợi ý ôn tập';
+            hintBox.appendChild(lab);
+            var ul = document.createElement('ul');
+            var li = document.createElement('li');
+            li.textContent = HD3_HINTS[decNum];
+            ul.appendChild(li);
+            hintBox.appendChild(ul);
+            hintBox.classList.add('show');
+            remindBox.textContent = REMINDER_TT;
+            remindBox.classList.add('show');
+          }
+          function hideDecHint(){
+            hintBox.innerHTML = '';
+            hintBox.classList.remove('show');
+            remindBox.classList.remove('show');
+          }
           dec.querySelectorAll('.opt').forEach(function(opt){
             opt.addEventListener('click', function(){
               if (solved) return;
@@ -769,19 +974,37 @@
                 fb.textContent = 'Đúng quyết định! Đọc kỹ phần giải thích bên dưới và đối chiếu với phần viết giải thích của bạn.';
                 fb.className = 'feedback show ok';
                 explain.classList.add('show');
+                hideDecHint();
                 hd3Score++;
                 document.getElementById('score-hd3').textContent = hd3Score;
                 if (hd3Score === 3) document.getElementById('hd3-done').classList.add('show');
               } else {
                 opt.classList.add('wrong');
-                fb.textContent = 'Chưa đúng — phương án này là xử trí của một nhóm thuốc khác. Đọc lại triệu chứng của ca này, tra mục tương ứng trong bài giảng (8.2, 8.3 hoặc 8.8) rồi chọn lại nhé.';
-                fb.className = 'feedback show bad';
+                attempts++;
+                if (attempts === 1){
+                  fb.textContent = 'Chưa đúng — phương án này là xử trí của một nhóm thuốc khác. Hãy đọc gợi ý ôn tập bên dưới rồi chọn lại.';
+                  fb.className = 'feedback show bad';
+                  showDecHint();
+                } else {
+                  solved = true;
+                  var correctOpt = dec.querySelector('.opt[data-opt="A"]');
+                  correctOpt.classList.add('correct');
+                  dec.querySelectorAll('.opt').forEach(function(o){ o.disabled = true; });
+                  fb.textContent = 'Đã hết 2 lần chọn — đáp án đúng là phương án A. Đọc kỹ phần giải thích bên dưới.';
+                  fb.className = 'feedback show bad';
+                  explain.classList.add('show');
+                  hideDecHint();
+                }
               }
             });
           });
           var toggle = dec.querySelector('.toggle-suggest');
           var suggest = dec.querySelector('.suggest');
           toggle.addEventListener('click', function(){
+            if (!solved){
+              showDecHint();
+              return;
+            }
             var open = suggest.classList.toggle('show');
             toggle.textContent = open ? 'Ẩn đáp án gợi ý' : 'Đối chiếu đáp án gợi ý';
           });
